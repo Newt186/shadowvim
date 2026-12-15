@@ -42,3 +42,16 @@ opt.clipboard = "unnamedplus"
 
 -- Completion menu behavior (prepares native completion & nvim-cmp)
 opt.completeopt = { "menu", "menuone", "noselect" }
+
+-- Portable system clipboard (Wayland, X11, macOS, or built-in OSC52 fallback)
+opt.clipboard = "unnamedplus"
+if vim.fn.has("wsl") == 0 and vim.fn.has("mac") == 0 then
+  if os.getenv("WAYLAND_DISPLAY") and vim.fn.executable("wl-copy") == 1 then
+    vim.g.clipboard = {
+      name = "wl-clipboard",
+      copy = { ["+"] = "wl-copy", ["*"] = "wl-copy" },
+      paste = { ["+"] = "wl-paste --no-newline", ["*"] = "wl-paste --no-newline" },
+      cache_enabled = 0,
+    }
+  end
+end
