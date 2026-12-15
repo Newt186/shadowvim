@@ -7,7 +7,7 @@ A bespoke, minimalist, keyboard-driven Neovim distribution built from scratch fo
 - git, gcc, make, ripgrep, clangd, rust-analyzer, lldb-dap
 
 ## Quick Install (Fedora, Ubuntu/Debian, Arch, macOS)
-1. git clone [https://github.com/YOUR_USERNAME/shadowvim.git](https://github.com/YOUR_USERNAME/shadowvim.git) ~/.config/nvim
+1. git clone [https://github.com/Newt186/shadowvim.git](https://github.com/Newt186/shadowvim.git) ~/.config/nvim
 2. cd ~/.config/nvim && ./install.sh
 
 ## Architecture
